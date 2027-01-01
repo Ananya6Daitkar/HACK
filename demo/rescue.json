@@ -1,0 +1,167 @@
+{
+  "title": "Midnight in Mumbai",
+  "started": "2027-01-01T13:19:30.275Z",
+  "scene": "rescue",
+  "source": "Local archive",
+  "clips": [
+    {
+      "index": 0,
+      "title": "The last light",
+      "name": "shore.mp4",
+      "expected": "425953e70f8fa352bbfca2be48bdb01d200abd8c71ee9dfdfd55712799ee047c",
+      "observed": {
+        "sha256": "425953e70f8fa352bbfca2be48bdb01d200abd8c71ee9dfdfd55712799ee047c",
+        "audio": true,
+        "seconds": 4,
+        "width": 960,
+        "height": 540,
+        "decoded": true
+      },
+      "issue": "Verified",
+      "state": "verified"
+    },
+    {
+      "index": 1,
+      "title": "Midnight burst",
+      "name": "midnight.mp4",
+      "expected": "97f2bb5037c68b99bfbf615432b1705ff2015940581fb94f8f5d09409202d241",
+      "observed": {
+        "sha256": "6cff6b7399d654b7253267313fa92385ad03263229e0a7db2ddc281f78787979",
+        "audio": false,
+        "seconds": 4,
+        "width": 960,
+        "height": 540,
+        "decoded": true
+      },
+      "issue": "Audio track missing",
+      "state": "recovered",
+      "candidate": "take-07.mp4",
+      "verified": {
+        "sha256": "97f2bb5037c68b99bfbf615432b1705ff2015940581fb94f8f5d09409202d241",
+        "audio": true,
+        "seconds": 4,
+        "width": 960,
+        "height": 540,
+        "decoded": true
+      }
+    },
+    {
+      "index": 2,
+      "title": "One more wish",
+      "name": "wish.mp4",
+      "expected": "b00cadc179d76fb7544756609e1df882925dfc0a339a6b76c082df17ac9cbc40",
+      "observed": null,
+      "issue": "Missing file",
+      "state": "recovered",
+      "candidate": "wish-final.mp4",
+      "verified": {
+        "sha256": "b00cadc179d76fb7544756609e1df882925dfc0a339a6b76c082df17ac9cbc40",
+        "audio": true,
+        "seconds": 4,
+        "width": 960,
+        "height": 540,
+        "decoded": true
+      }
+    }
+  ],
+  "actions": [
+    {
+      "kind": "open",
+      "text": "Started with an empty workspace. Original archive is read-only."
+    },
+    {
+      "kind": "inspect",
+      "index": 0,
+      "title": "The last light",
+      "name": "shore.mp4",
+      "expected": "425953e70f8fa352bbfca2be48bdb01d200abd8c71ee9dfdfd55712799ee047c",
+      "observed": {
+        "sha256": "425953e70f8fa352bbfca2be48bdb01d200abd8c71ee9dfdfd55712799ee047c",
+        "audio": true,
+        "seconds": 4,
+        "width": 960,
+        "height": 540,
+        "decoded": true
+      },
+      "issue": "Verified",
+      "state": "verified",
+      "text": "The last light · Verified"
+    },
+    {
+      "kind": "inspect",
+      "index": 1,
+      "title": "Midnight burst",
+      "name": "midnight.mp4",
+      "expected": "97f2bb5037c68b99bfbf615432b1705ff2015940581fb94f8f5d09409202d241",
+      "observed": {
+        "sha256": "6cff6b7399d654b7253267313fa92385ad03263229e0a7db2ddc281f78787979",
+        "audio": false,
+        "seconds": 4,
+        "width": 960,
+        "height": 540,
+        "decoded": true
+      },
+      "issue": "Audio track missing",
+      "state": "missing",
+      "text": "Midnight burst · Audio track missing"
+    },
+    {
+      "kind": "inspect",
+      "index": 2,
+      "title": "One more wish",
+      "name": "wish.mp4",
+      "expected": "b00cadc179d76fb7544756609e1df882925dfc0a339a6b76c082df17ac9cbc40",
+      "observed": null,
+      "issue": "Missing file",
+      "state": "missing",
+      "text": "One more wish · Missing file"
+    },
+    {
+      "kind": "plan",
+      "agent": "Local AI",
+      "order": [
+        1,
+        2
+      ],
+      "reason": "Prioritize damaged sound over unreadable clips, then missing files.",
+      "text": "Local AI · Prioritize damaged sound over unreadable clips, then missing files."
+    },
+    {
+      "kind": "search",
+      "index": 1,
+      "text": "Looking for Midnight burst by content."
+    },
+    {
+      "kind": "recover",
+      "index": 1,
+      "text": "Matched take-07.mp4 · 97f2bb5037c6",
+      "candidate": "take-07.mp4"
+    },
+    {
+      "kind": "search",
+      "index": 2,
+      "text": "Looking for One more wish by content."
+    },
+    {
+      "kind": "recover",
+      "index": 2,
+      "text": "Matched wish-final.mp4 · b00cadc179d7",
+      "candidate": "wish-final.mp4"
+    },
+    {
+      "kind": "render",
+      "text": "Rendering the timeline and decoding it again."
+    }
+  ],
+  "verified": 3,
+  "preview": {
+    "sha256": "e3e32fb609dae2182f8cc5f3b8a2db293f64939456c88b2d8868254143d21784",
+    "audio": true,
+    "seconds": 12,
+    "width": 960,
+    "height": 540,
+    "decoded": true
+  },
+  "status": "passed",
+  "finished": "2027-01-01T13:19:35.860Z"
+}
